@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeliriumBrowser</title>
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<div class="scene" aria-hidden="true">
+  <div class="stars"></div><div class="nebula nebula-a"></div><div class="nebula nebula-b"></div>
+  <div class="planet"><div class="planet-ring"></div></div>
+  <div class="mountains back"></div><div class="mountains front"></div>
+  <div class="reflection"></div>
+</div>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="side-brand"><span class="mini-crown">♛</span><div><b>DeliriumBrowser</b><small>FAST. SECURE. POWERFUL.</small></div></div>
+    <nav>
+      <button class="nav-item active" data-panel="home"><span>⌂</span>Home</button>
+      <button class="nav-item" data-panel="bookmarks"><span>★</span>Bookmarks</button>
+      <button class="nav-item" data-panel="history"><span>◷</span>History</button>
+      <button class="nav-item" data-panel="downloads"><span>⇩</span>Downloads</button>
+      <button class="nav-item" data-panel="extensions"><span>✣</span>Extensions</button>
+      <button class="nav-item" data-panel="settings"><span>⚙</span>Settings</button>
+      <button class="nav-item" data-panel="more"><span>•••</span>More</button>
+    </nav>
+    <div class="sidebar-bottom"><span class="status-dot"></span> SYSTEM ONLINE</div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topline">
+      <div class="top-brand"><span>♛</span> DELIRIUM <i>BROWSER</i></div>
+      <div class="clock-card"><strong id="clock">00:00:00</strong><small id="date">Loading date...</small></div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-crown">♛</div>
+      <h1><span>DELIRIUM</span><b>BROWSER</b></h1>
+      <p class="tagline">B R O W S E&nbsp; B E Y O N D&nbsp; L I M I T S .</p>
+      <form id="search" class="search-box">
+        <span class="search-symbol">⌕</span>
+        <input id="query" placeholder="Search the web..." autocomplete="off" autofocus>
+        <button aria-label="Search">➜</button>
+      </form>
+      <div class="shortcuts">
+        <a href="https://www.youtube.com" class="shortcut"><i class="youtube">▶</i><span>YouTube</span></a>
+        <a href="https://discord.com" class="shortcut"><i class="discord">◉</i><span>Discord</span></a>
+        <a href="https://www.google.com" class="shortcut"><i class="google">G</i><span>Google</span></a>
+        <a href="https://github.com" class="shortcut"><i class="github">⌘</i><span>GitHub</span></a>
+        <a href="https://x.com" class="shortcut"><i class="xbrand">𝕏</i><span>X</span></a>
+        <a href="https://www.reddit.com" class="shortcut"><i class="reddit">●</i><span>Reddit</span></a>
+        <button id="addShortcut" class="shortcut add-shortcut"><i>＋</i><span>Add Site</span></button>
+      </div>
+    </section>
+
+    <aside class="quick-tools panel">
+      <div class="panel-heading"><span>✧</span> QUICK TOOLS <button id="quickToolsMenu" type="button" title="Quick Tools menu">•••</button></div><div id="quickToolsDropdown" class="quick-tools-menu hidden"><button type="button" data-menu-url="https://www.speedtest.net">Open Ping Tool</button><button type="button" data-menu-url="https://dnschecker.org">Open DNS Lookup</button><button type="button" data-menu-url="https://ipinfo.io">Open IP Information</button><button type="button" data-menu-url="https://www.browserling.com">More Tools</button></div>
+      <button data-url="https://www.speedtest.net">◉ <span>Ping Tool</span></button>
+      <button data-url="https://dnschecker.org">◉ <span>DNS Lookup</span></button>
+      <button data-url="https://www.photopea.com">◉ <span>Gradient Tool</span></button>
+      <button data-url="https://ipinfo.io">◉ <span>IP Information</span></button>
+      <button data-url="https://www.browserling.com">◉ <span>More Tools</span></button>
+    </aside>
+
+    <div class="music-card panel">
+      <div class="music-icon">♫</div><div class="music-info"><b>Delirium Vibes</b><small id="musicStatus">Now Playing: Dreamscape</small>
+        <div class="music-controls"><button id="prevTrack">|◀</button><button id="playMusic">▶</button><button id="nextTrack">▶|</button><span class="equalizer">▂ ▅ ▃ ▇ ▄ ▆</span></div>
+      </div>
+    </div>
+
+    <div class="version-card panel"><div class="version-logo">♛</div><div><b>DELIRIUMBROWSER</b><small>Version 0.1.0</small><small class="online"><span></span> Up to date</small></div><button id="checkUpdates">Check for updates</button></div>
+    <footer><span>♛ DELIRIUMBROWSER</span><span>FAST&nbsp; • &nbsp;SECURE&nbsp; • &nbsp;POWERFUL</span></footer>
+  </main>
+</div>
+
+<div id="panelOverlay" class="overlay hidden">
+  <section class="modal panel">
+    <button class="modal-close" id="closePanel">×</button>
+    <h2 id="panelTitle">Bookmarks</h2>
+    <div id="panelBody"></div>
+  </section>
+</div>
+<script src="home.js"></script>
+</body></html>

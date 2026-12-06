@@ -1,0 +1,48 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeliriumBrowser</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="chrome">
+    <div class="tabstrip">
+      <div class="drag-region"></div>
+
+      <div id="tabs" class="tabs"></div>
+
+      <button id="newTab" class="new-tab" title="New tab">＋</button>
+
+      <div class="window-actions">
+        <button id="minimize" title="Minimize">—</button>
+        <button id="maximize" title="Maximize">□</button>
+        <button id="closeWindow" class="close-window" title="Close">×</button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <button id="back" title="Back">‹</button>
+      <button id="forward" title="Forward">›</button>
+      <button id="reload" title="Reload">↻</button>
+      <button id="home" title="Home">⌂</button>
+
+      <form id="addressForm">
+        <span class="globe">◎</span>
+        <input id="address" autocomplete="off" spellcheck="false" placeholder="Search or enter a URL...">
+        <button id="bookmark" class="star" type="button" title="Bookmark">☆</button>
+      </form>
+
+      <button id="downloads" title="Downloads">↓</button>
+      <button id="extensions" title="Extensions">✣</button>
+      <button title="Profile">●</button>
+      <button title="Menu">⋮</button>
+    </div>
+  </header>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

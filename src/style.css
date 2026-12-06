@@ -1,0 +1,187 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #090510;
+  color: #f7edff;
+  font: 14px Inter, Segoe UI, Arial, sans-serif;
+  overflow: hidden;
+}
+
+.chrome {
+  height: 116px;
+  background: linear-gradient(110deg, #10071a, #08050e 55%, #160513);
+  border-bottom: 1px solid #8f20ff;
+  box-shadow: 0 4px 24px #6b00a544;
+  user-select: none;
+}
+
+.tabstrip {
+  position: relative;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  padding: 5px 12px 0;
+  gap: 8px;
+  border-bottom: 1px solid #281334;
+}
+
+.drag-region {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  -webkit-app-region: drag;
+}
+
+.tabs,
+.new-tab,
+.window-actions {
+  position: relative;
+  z-index: 1;
+  -webkit-app-region: no-drag;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tab {
+  height: 38px;
+  min-width: 150px;
+  max-width: 245px;
+  padding: 0 12px;
+  border: 1px solid #542077;
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  background: #12091c;
+  color: #cdb9e3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: linear-gradient(100deg, #28103c, #15091f);
+  color: #fff;
+  border-color: #bd42ff;
+  box-shadow: 0 -2px 15px #a000ff44;
+}
+
+.tab b {
+  font-size: 18px;
+  font-weight: 400;
+  color: #b99acb;
+  cursor: pointer;
+}
+
+.new-tab,
+.toolbar button {
+  border: 0;
+  background: transparent;
+  color: #d9aaff;
+  font-size: 25px;
+  cursor: pointer;
+  padding: 5px 10px;
+}
+
+.new-tab:hover,
+.toolbar button:hover {
+  color: #fff;
+  text-shadow: 0 0 12px #e100ff;
+}
+
+.window-actions {
+  margin-left: auto;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.window-actions button {
+  width: 43px;
+  height: 34px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #d9c6e9;
+  font-size: 17px;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.window-actions button:hover {
+  background: #ffffff18;
+  color: white;
+}
+
+.window-actions .close-window:hover {
+  background: #e32645;
+  color: white;
+}
+
+.toolbar {
+  height: 67px;
+  display: flex;
+  align-items: center;
+  padding: 7px 14px;
+  gap: 5px;
+  -webkit-app-region: no-drag;
+}
+
+.toolbar button {
+  font-size: 23px;
+  min-width: 35px;
+}
+
+.toolbar button:disabled {
+  opacity: 0.35;
+  cursor: default;
+  text-shadow: none;
+}
+
+#addressForm {
+  height: 43px;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  margin: 0 8px;
+  padding: 0 12px;
+  border: 1px solid #8d32c5;
+  border-radius: 24px;
+  background: #08050e;
+  box-shadow: 0 0 13px #a000ff22;
+}
+
+.globe {
+  font-size: 19px;
+  color: #d69aff;
+  margin-right: 10px;
+}
+
+#address {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: white;
+  font-size: 15px;
+}
+
+#address::placeholder {
+  color: #9c88ad;
+}
+
+.star {
+  font-size: 22px !important;
+  color: #e6b8ff !important;
+  padding: 0 6px !important;
+}

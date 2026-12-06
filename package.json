@@ -1,0 +1,59 @@
+﻿{
+    "name":  "delirium-browser",
+    "version":  "0.1.0",
+    "description":  "DeliriumBrowser - Browse Beyond Limits",
+    "main":  "src/main.js",
+    "author":  "Delirium",
+    "license":  "UNLICENSED",
+    "scripts":  {
+                    "start":  "electron .",
+                    "dist":  "electron-builder --win nsis",
+                    "dist:win":  "electron-builder --win nsis",
+                    "dist:mac":  "electron-builder --mac dmg zip",
+                    "dist:linux":  "electron-builder --linux AppImage deb"
+                },
+    "devDependencies":  {
+                            "electron":  "^36.0.0",
+                            "electron-builder":  "^26.0.0"
+                        },
+    "build":  {
+                  "appId":  "xyz.deliriums.deliriumbrowser",
+                  "productName":  "DeliriumBrowser",
+                  "directories":  {
+                                      "output":  "dist"
+                                  },
+                  "files":  [
+                                "src/**/*",
+                                "package.json"
+                            ],
+                  "win":  {
+                              "target":  [
+                                             "nsis"
+                                         ],
+                              "artifactName":  "DeliriumBrowser-Setup-${version}.${ext}"
+                          },
+                  "nsis":  {
+                               "oneClick":  false,
+                               "allowToChangeInstallationDirectory":  true,
+                               "createDesktopShortcut":  true,
+                               "createStartMenuShortcut":  true
+                           },
+                  "mac":  {
+                              "target":  [
+                                             "dmg",
+                                             "zip"
+                                         ],
+                              "artifactName":  "DeliriumBrowser-${version}-mac-${arch}.${ext}"
+                          },
+                  "linux":  {
+                                "target":  [
+                                               "AppImage",
+                                               "deb"
+                                           ],
+                                "artifactName":  "DeliriumBrowser-${version}-linux-${arch}.${ext}"
+                            }
+              },
+    "allowScripts":  {
+                         "electron@36.9.5":  true
+                     }
+}
