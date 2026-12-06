@@ -23,7 +23,7 @@ jobs:
       - name: Diagnose installed package JSON
         run: |
           node -e 'const fs=require("fs"),p=require("path");let bad=[];function walk(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const f=p.join(d,e.name);if(e.isDirectory()){walk(f)}else if(e.name==="package.json"){try{JSON.parse(fs.readFileSync(f,"utf8").replace(/^\uFEFF/,""))}catch(x){bad.push(f+" :: "+x.message)}}}}walk("node_modules");console.log(bad.length?"INVALID PACKAGE JSON:\n"+bad.join("\n"):"All installed package.json files are valid");if(bad.length)process.exit(1)'
-      - run: npm run dist:win
+      - run: npm run dist:win -- --publish never
       - uses: actions/upload-artifact@v4
         with:
           name: windows-installer
@@ -70,7 +70,7 @@ jobs:
       - name: Diagnose installed package JSON
         run: |
           node -e 'const fs=require("fs"),p=require("path");let bad=[];function walk(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const f=p.join(d,e.name);if(e.isDirectory()){walk(f)}else if(e.name==="package.json"){try{JSON.parse(fs.readFileSync(f,"utf8").replace(/^\uFEFF/,""))}catch(x){bad.push(f+" :: "+x.message)}}}}walk("node_modules");console.log(bad.length?"INVALID PACKAGE JSON:\n"+bad.join("\n"):"All installed package.json files are valid");if(bad.length)process.exit(1)'
-      - run: npm run dist:linux
+      - run: npm run dist:linux -- --publish never
       - uses: actions/upload-artifact@v4
         with:
           name: linux-installers
@@ -93,3 +93,4 @@ jobs:
         with:
           files: release-assets/*
           generate_release_notes: true
+
