@@ -1,0 +1,62 @@
+
+name: DELIRIUM Browser iOS Build
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios-build.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-ios:
+    name: Build unsigned iOS app
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate --spec ios/project.yml --project ios
+
+      - name: Build for iPhone
+        run: |
+          xcodebuild \
+            -project ios/DeliriumBrowser.xcodeproj \
+            -scheme DeliriumBrowser \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/ios \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package unsigned app
+        run: |
+          cd build/ios/Build/Products/Release-iphoneos
+          ditto -c -k --sequesterRsrc --keepParent \
+            "DELIRIUM Browser.app" \
+            "$GITHUB_WORKSPACE/DELIRIUM-Browser-iOS-unsigned.zip"
+
+      - name: Upload unsigned app artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DELIRIUM-Browser-iOS-unsigned
+          path: DELIRIUM-Browser-iOS-unsigned.zip
+          if-no-files-found: error
+
+      - name: Upload generated Xcode project
+        uses: actions/upload-artifact@v4
+        with:
+          name: DELIRIUM-Browser-iOS-source
+          path: |
+            ios/DeliriumBrowser.xcodeproj
+            ios/DeliriumBrowser
+            ios/project.yml
+          if-no-files-found: error
